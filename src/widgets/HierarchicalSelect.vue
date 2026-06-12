@@ -92,6 +92,7 @@ const emit = defineEmits<{
 
 const open = ref(false)
 const loading = ref(false)
+const loadedRoot = ref(false)
 const level = ref<Option[]>([])
 const path = ref<Node[]>([])
 const selected = ref<Node | null>(null)
@@ -111,9 +112,12 @@ async function fetchLevel(parentId: string | number | null): Promise<void> {
 async function toggle(): Promise<void> {
   if (props.disabled) return
   open.value = !open.value
-  if (open.value && !level.value.length) {
+  // Load the root once — guard on loadedRoot, not on level length, so an empty/errored root
+  // doesn't re-fetch on every open.
+  if (open.value && !loadedRoot.value) {
     path.value = []
     await fetchLevel(props.rootId ?? null)
+    loadedRoot.value = true
   }
 }
 
@@ -168,10 +172,16 @@ function clear(): void {
 
 watch(
   () => [props.url, props.rootId],
-  () => {
+  async () => {
     level.value = []
     path.value = []
     selected.value = null
+    loadedRoot.value = false
+    // If the menu is open when re-pointed, reload immediately so it isn't left blank.
+    if (open.value) {
+      await fetchLevel(props.rootId ?? null)
+      loadedRoot.value = true
+    }
   },
 )
 </script>

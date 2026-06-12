@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import BaseSelect from '../primitives/BaseSelect.vue'
 import { fetchCategoryOptions } from '../data/categoryOptions'
 import type { SelectOption, SelectModel } from '../primitives/types'
@@ -70,4 +70,14 @@ async function ensureLoaded(): Promise<void> {
 }
 
 const options = computed<SelectOption[]>(() => (props.url ? fetched.value : props.options))
+
+// A reused dropdown can be re-pointed at a different endpoint/root; drop the cache so the next
+// open reloads instead of showing stale options.
+watch(
+  () => [props.url, props.rootId],
+  () => {
+    loadedOnce.value = false
+    fetched.value = []
+  },
+)
 </script>

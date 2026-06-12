@@ -41,10 +41,19 @@ describe('decode', () => {
     expect(byKey.id.label).toBe('CASE ID')
   })
 
-  it('reads values by the declared index, not row position', () => {
-    // case_status declares index 2 -> must read row[2], regardless of object key order
-    const { records } = decode('cases', payload)
-    expect(records[0].case_status).toBe('NEW')
+  it('reads values by the DECLARED index, not the schema enumeration order', () => {
+    // The schema lists `status` FIRST but declares it at row index 2, and `id`/`name` out of order.
+    // A positional (loop-order) bug would map status->row[0]; correct index-binding maps it to row[2].
+    const permuted: ApiPayload = {
+      widgets: [['W1', 'Alpha', 'OPEN']], // row layout: [0]=id, [1]=name, [2]=status
+      widgets_k: {
+        status: ['2', 'status', '', 'Status', ''],
+        id: ['0', 'id', '', 'ID', ''],
+        name: ['1', 'name', '', 'Name', ''],
+      },
+    }
+    const { records } = decode('widgets', permuted)
+    expect(records[0]).toEqual({ status: 'OPEN', id: 'W1', name: 'Alpha' })
   })
 
   it('returns the schema even when there are no rows (form generation needs no data)', () => {

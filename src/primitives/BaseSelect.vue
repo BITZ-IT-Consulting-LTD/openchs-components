@@ -58,11 +58,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import type { SelectOption, SelectModel } from './types'
 
-let counter = 0
-const autoId = `ochs-select-${++counter}`
+const generatedId = useId()
 
 const props = withDefaults(
   defineProps<{
@@ -98,7 +97,7 @@ const emit = defineEmits<{
 }>()
 
 const open = ref(false)
-const fieldId = computed(() => props.id || autoId)
+const fieldId = computed(() => props.id || generatedId)
 
 function onOpen(): void {
   if (props.disabled) return

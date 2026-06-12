@@ -24,20 +24,26 @@ export function useResource(
   const loading = ref(false)
   const error = ref<Error | null>(null)
 
+  // Latest-wins guard: a slow earlier request must not clobber a newer one's result.
+  let seq = 0
+
   async function reload(): Promise<void> {
+    const ticket = ++seq
     loading.value = true
     error.value = null
     try {
       const payload = await apiGet(url(), params ? params() : {})
+      if (ticket !== seq) return // superseded
       const decoded = decode(resource, payload)
       records.value = decoded.records
       fields.value = decoded.fields
     } catch (e) {
+      if (ticket !== seq) return // superseded
       error.value = e as Error
       records.value = []
       fields.value = []
     } finally {
-      loading.value = false
+      if (ticket === seq) loading.value = false
     }
   }
 

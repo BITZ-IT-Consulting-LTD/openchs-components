@@ -1,0 +1,44 @@
+/*
+  tokens.css — the design-token layer.
+
+  Every component references ONLY these CSS custom properties for colour/spacing/etc. A client
+  variant (Uganda, Tower Sacco, …) rebrands by overriding this token file — no per-component
+  style forks, no CSS framework baked into the library.
+
+  Import once at the app root:  import '@openchs/components/styles'
+  Override by redefining any --ochs-* variable under :root (or a scope) after this file.
+*/
+:root {
+  /* surfaces & text */
+  --ochs-color-bg: #ffffff;
+  --ochs-color-text: #101828;
+  --ochs-color-muted: #98a2b3;
+  --ochs-color-border: #cfd4dc;
+  --ochs-color-border-soft: #e4e7ec;
+  --ochs-color-hover: #f9fafb;
+  --ochs-color-disabled-bg: #f2f4f7;
+
+  /* accent (selection / focus / branding) */
+  --ochs-color-accent: #d97706;
+  --ochs-color-accent-soft: #fef3c7;
+  --ochs-color-accent-strong: #b45309;
+  --ochs-color-accent-text: #92400e;
+
+  /* shape & spacing */
+  --ochs-radius: 8px;
+  --ochs-radius-sm: 6px;
+  --ochs-space-1: 4px;
+  --ochs-space-2: 8px;
+  --ochs-space-3: 10px;
+
+  /* type */
+  --ochs-font: inherit;
+  --ochs-font-size-sm: 0.85rem;
+
+  /* elevation */
+  --ochs-shadow-menu: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+  /* layout */
+  --ochs-control-max-width: 320px;
+  --ochs-menu-z: 50;
+}

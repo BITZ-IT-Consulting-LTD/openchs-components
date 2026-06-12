@@ -1,0 +1,44 @@
+{
+  "name": "@openchs/components",
+  "version": "0.0.0",
+  "description": "Generic, parameter-driven Vue 3 component library for OpenCHS. Data components take a `url` and decode the OpenCHS `_k` envelope internally, so the application layer writes zero data JS. Widget-first; the dynamic-form-engine and telephony layers are later phases.",
+  "type": "module",
+  "license": "MIT",
+  "author": "BITZ IT Consulting Ltd",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BITZ-IT-Consulting-LTD/openchs-components.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles": "./dist/tokens.css"
+  },
+  "comment:exports": "./form-engine and ./telephony subpath entries are added in Phase 3/4 when those layers exist.",
+  "scripts": {
+    "build": "vite build && cp src/primitives/tokens.css dist/tokens.css",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-plugin-dts": "^4.3.0",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  }
+}

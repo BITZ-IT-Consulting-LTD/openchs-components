@@ -1,7 +1,7 @@
 // Widget prop contracts (L3). Per decision #14, a widget's typed props ARE its parameter
 // contract — the dynamic-form-engine (Phase 3) maps a schema's field onto exactly these.
 
-import type { SelectOption, SelectModel } from '../primitives/types'
+import type { SelectOption, SelectModel, OptionsDirection, DateFormat } from '../primitives/types'
 
 export interface DropdownProps {
   modelValue?: SelectModel
@@ -32,4 +32,88 @@ export interface HierarchicalSelectProps {
   clearable?: boolean
   disabled?: boolean
   emptyText?: string
+}
+
+export interface MultiCheckProps {
+  modelValue?: (string | number)[]
+  /** STATIC mode: options passed directly (pure, no network). */
+  options?: SelectOption[]
+  /** DATA mode: the component fetches + decodes from this url itself, eagerly on mount
+   *  (a checkbox list has no open/closed state to defer loading to, unlike Dropdown). */
+  url?: string
+  /** Which list/parent to load from `url`. */
+  rootId?: string | number | null
+  label?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  emptyText?: string
+  direction?: OptionsDirection
+}
+
+export interface RadioGroupProps {
+  modelValue?: string | number | null
+  options: SelectOption[]
+  label?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  direction?: OptionsDirection
+}
+
+export interface DateFieldProps {
+  modelValue?: string
+  format?: DateFormat
+  label?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  min?: string
+  max?: string
+}
+
+export interface DateRangeProps {
+  modelValue?: { from: string; to: string }
+  format?: DateFormat
+  label?: string
+  fromLabel?: string
+  toLabel?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  min?: string
+  max?: string
+}
+
+export interface TextFieldProps {
+  modelValue?: string
+  label?: string
+  placeholder?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  maxlength?: number
+}
+
+export interface TextareaProps {
+  modelValue?: string
+  label?: string
+  placeholder?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  rows?: number
+  maxlength?: number
+}
+
+export interface NumberFieldProps {
+  modelValue?: number | null
+  label?: string
+  placeholder?: string
+  required?: boolean
+  error?: string
+  disabled?: boolean
+  min?: number
+  max?: number
+  step?: number
 }

@@ -5,8 +5,8 @@
 // root:  import '@openchs/components/styles'
 
 // L1 — presentational primitives
-export { BaseSelect, BaseField } from './primitives'
-export type { SelectOption, SelectModel } from './primitives/types'
+export { BaseSelect, BaseField, BaseInput, BaseDate, BaseOptions } from './primitives'
+export type { SelectOption, SelectModel, OptionsDirection, DateFormat } from './primitives/types'
 
 // L2 — the data layer (the one `_k` envelope adapter + config + transport)
 export {
@@ -34,5 +34,25 @@ export type {
 } from './data'
 
 // L3 — widgets
-export { Dropdown, HierarchicalSelect } from './widgets'
-export type { DropdownProps, HierarchicalSelectProps } from './widgets'
+export {
+  Dropdown,
+  HierarchicalSelect,
+  MultiCheck,
+  RadioGroup,
+  DateField,
+  DateRange,
+  TextField,
+  Textarea,
+  NumberField,
+} from './widgets'
+export type {
+  DropdownProps,
+  HierarchicalSelectProps,
+  MultiCheckProps,
+  RadioGroupProps,
+  DateFieldProps,
+  DateRangeProps,
+  TextFieldProps,
+  TextareaProps,
+  NumberFieldProps,
+} from './widgets'

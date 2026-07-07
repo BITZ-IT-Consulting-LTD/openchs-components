@@ -10,7 +10,7 @@
       {{ label }}<span v-if="required" class="ochs-field__req" aria-hidden="true"> *</span>
     </label>
     <slot />
-    <p v-if="error" class="ochs-field__error" role="alert">{{ error }}</p>
+    <p v-if="error" :id="errorId || undefined" class="ochs-field__error" role="alert">{{ error }}</p>
   </div>
 </template>
 
@@ -21,8 +21,9 @@ withDefaults(
     required?: boolean
     error?: string
     forId?: string
+    errorId?: string
   }>(),
-  { label: '', required: false, error: '', forId: '' },
+  { label: '', required: false, error: '', forId: '', errorId: '' },
 )
 </script>
 
@@ -43,6 +44,6 @@ withDefaults(
 .ochs-field__error {
   margin: 0;
   font-size: var(--ochs-font-size-sm);
-  color: #b42318;
+  color: var(--ochs-color-error);
 }
 </style>

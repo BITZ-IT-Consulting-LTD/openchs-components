@@ -24,6 +24,9 @@
   --ochs-color-accent-strong: #b45309;
   --ochs-color-accent-text: #92400e;
 
+  /* feedback */
+  --ochs-color-error: #b42318;
+
   /* shape & spacing */
   --ochs-radius: 8px;
   --ochs-radius-sm: 6px;

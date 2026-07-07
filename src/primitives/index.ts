@@ -1,4 +1,7 @@
 // Presentational primitives (L1) — dumb, network-free, unit-testable. No domain knowledge.
 export { default as BaseSelect } from './BaseSelect.vue'
 export { default as BaseField } from './BaseField.vue'
-export type { SelectOption, SelectModel } from './types'
+export { default as BaseInput } from './BaseInput.vue'
+export { default as BaseDate } from './BaseDate.vue'
+export { default as BaseOptions } from './BaseOptions.vue'
+export type { SelectOption, SelectModel, OptionsDirection, DateFormat } from './types'

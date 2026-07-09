@@ -28,11 +28,27 @@ export function useResource(
   let seq = 0
 
   async function reload(): Promise<void> {
+    // Read the reactive getters synchronously so watchEffect tracks them (and re-runs once the
+    // url becomes non-empty). Must happen before any await and before the empty-url guard.
+    const target = url()
+    const query = params ? params() : {}
     const ticket = ++seq
+
+    // No url yet (e.g. a dependent resource whose parent isn't selected): present a clean empty
+    // state and skip the network. The `++seq` above also drops any request still in flight from a
+    // previous non-empty url.
+    if (!target) {
+      records.value = []
+      fields.value = []
+      error.value = null
+      loading.value = false
+      return
+    }
+
     loading.value = true
     error.value = null
     try {
-      const payload = await apiGet(url(), params ? params() : {})
+      const payload = await apiGet(target, query)
       if (ticket !== seq) return // superseded
       const decoded = decode(resource, payload)
       records.value = decoded.records

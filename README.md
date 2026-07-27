@@ -14,7 +14,7 @@ and fetch + decode the OpenCHS `_k` response envelope **internally**, so the app
 - **Widget-first.** The widgets and their typed prop contracts come first; the form-engine (later) maps a
   schema onto them — never the reverse.
 - **Two-tier components.** Each data component is a dumb presentational **primitive** (no network,
-  unit-testable) wrapped by a **url-aware container**. You get the zero-JS `url` ergonomics *and* testability.
+  unit-testable) wrapped by a **url-aware container**. You get the zero-JS `url` ergonomics _and_ testability.
 - **One decode adapter.** `decode()` is the only place the `_k`/`_ctx` envelope is understood. Everything
   binds by field name, never by array index.
 - **Design tokens.** Components reference only `--ochs-*` CSS variables; a client variant rebrands by
@@ -52,7 +52,12 @@ import { Dropdown, HierarchicalSelect } from '@openchs/components'
 
 <template>
   <Dropdown url="/api/?u=subcategories" :root-id="123" label="Sex" v-model="rec.sex_id" />
-  <HierarchicalSelect url="/api/?u=subcategories" :root-id="456" label="Location" v-model="rec.location_id" />
+  <HierarchicalSelect
+    url="/api/?u=subcategories"
+    :root-id="456"
+    label="Location"
+    v-model="rec.location_id"
+  />
 </template>
 ```
 
@@ -60,10 +65,15 @@ import { Dropdown, HierarchicalSelect } from '@openchs/components'
 
 ```bash
 npm install
-npm run typecheck   # vue-tsc --noEmit
-npm test            # vitest run
-npm run build       # vite library build (ES) + emits dist/tokens.css
+npm run lint          # eslint (correctness)
+npm run format        # prettier --write (layout)
+npm run typecheck     # vue-tsc --noEmit
+npm test              # vitest run
+npm run build         # vite library build (ES) + emits dist/tokens.css
 ```
+
+`lint` · `typecheck` · `test` · `build` are the four gates CI runs on every PR — run them locally
+before you push.
 
 ## Stack
 
@@ -71,7 +81,7 @@ Vue 3 · Vite (library mode) · TypeScript · Vitest + @vue/test-utils.
 
 ## Roadmap
 
-1. **Phase 1** — primitives + data layer + widget catalogue *(this foundation; ongoing)*.
+1. **Phase 1** — primitives + data layer + widget catalogue _(this foundation; ongoing)_.
 2. **Phase 2** — strangler integration: convert one resource (reporters/clients) and verify parity.
 3. **Phase 3** — the dynamic-form-engine (`@openchs/components/form-engine`).
 4. **Phase 4** — telephony/cti against the gateway feed (`@openchs/components/telephony`).

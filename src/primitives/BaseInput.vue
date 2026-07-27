@@ -8,7 +8,13 @@
   Always emits a raw string — widgets (e.g. NumberField) own their own coercion.
 -->
 <template>
-  <BaseField :label="label" :required="required" :error="error" :for-id="fieldId" :error-id="errorId">
+  <BaseField
+    :label="label"
+    :required="required"
+    :error="error"
+    :for-id="fieldId"
+    :error-id="errorId"
+  >
     <input
       v-if="as === 'input'"
       :id="fieldId"

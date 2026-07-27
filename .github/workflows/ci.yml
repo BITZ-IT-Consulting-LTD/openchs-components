@@ -1,0 +1,49 @@
+name: CI
+
+# The four gates of the Definition of Done (project/WORKFLOW.md §5), enforced on every PR so
+# "typecheck + test + build green" stops being an honour-system claim.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to a PR branch makes the previous run irrelevant — cancel it rather than queue it.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: lint · typecheck · test · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `ci` not `install`: fails loudly if package-lock.json is out of sync with package.json,
+      # which is exactly what we want a shared branch to catch.
+      - run: npm ci
+
+      # Each gate runs even if an earlier one fails, so a PR gets the full picture in one round
+      # trip instead of one error at a time.
+      - run: npm run lint
+        if: '!cancelled()'
+
+      - run: npm run format:check
+        if: '!cancelled()'
+
+      - run: npm run typecheck
+        if: '!cancelled()'
+
+      - run: npm test
+        if: '!cancelled()'
+
+      - run: npm run build
+        if: '!cancelled()'

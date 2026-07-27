@@ -65,6 +65,7 @@ import { Dropdown, HierarchicalSelect } from '@openchs/components'
 
 ```bash
 npm install
+npm run dev           # the playground — every widget, live, at http://localhost:5173
 npm run lint          # eslint (correctness)
 npm run format        # prettier --write (layout)
 npm run typecheck     # vue-tsc --noEmit
@@ -74,6 +75,15 @@ npm run build         # vite library build (ES) + emits dist/tokens.css
 
 `lint` · `typecheck` · `test` · `build` are the four gates CI runs on every PR — run them locally
 before you push.
+
+## Playground
+
+`npm run dev` serves `playground/` — every widget in the catalogue, interactive, next to the value
+it emits through `v-model`. **Start here.** It needs no backend, no session and no VPN: a mock
+OpenCHS API (`playground/mockApi.ts`) serves the real `_k` envelope, so data-mode widgets work
+offline and that file doubles as a readable spec of the response format.
+
+The playground imports `../src` directly, so an edit to a component is visible on save.
 
 ## Stack
 

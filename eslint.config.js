@@ -7,7 +7,7 @@ import globals from 'globals'
 // Flat config. Order matters: `prettier` last so it switches off every stylistic rule the
 // formatter already owns — ESLint here is about correctness, Prettier is about layout.
 export default ts.config(
-  { ignores: ['dist/**', 'node_modules/**', 'coverage/**'] },
+  { ignores: ['dist/**', 'dist-playground/**', 'node_modules/**', 'coverage/**'] },
 
   js.configs.recommended,
   ...ts.configs.recommended,

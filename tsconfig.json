@@ -14,5 +14,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "env.d.ts"]
+  "include": ["src", "tests", "playground", "env.d.ts"]
 }

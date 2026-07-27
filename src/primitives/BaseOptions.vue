@@ -23,7 +23,12 @@
     >
       <div v-if="loading" class="ochs-options__empty">Loading…</div>
       <template v-else>
-        <label v-for="(opt, i) in options" :key="opt.value" class="ochs-options__option" :for="optionId(i)">
+        <label
+          v-for="(opt, i) in options"
+          :key="opt.value"
+          class="ochs-options__option"
+          :for="optionId(i)"
+        >
           <input
             :id="optionId(i)"
             class="ochs-options__input"

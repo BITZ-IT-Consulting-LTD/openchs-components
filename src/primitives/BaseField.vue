@@ -10,7 +10,9 @@
       {{ label }}<span v-if="required" class="ochs-field__req" aria-hidden="true"> *</span>
     </label>
     <slot />
-    <p v-if="error" :id="errorId || undefined" class="ochs-field__error" role="alert">{{ error }}</p>
+    <p v-if="error" :id="errorId || undefined" class="ochs-field__error" role="alert">
+      {{ error }}
+    </p>
   </div>
 </template>
 

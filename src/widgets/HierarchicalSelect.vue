@@ -29,7 +29,9 @@
         <button type="button" class="ochs-hsel__crumb" @click="goToRoot">{{ rootLabel }}</button>
         <template v-for="(node, i) in path" :key="node.value">
           <span class="ochs-hsel__sep">/</span>
-          <button type="button" class="ochs-hsel__crumb" @click="goToLevel(i)">{{ node.label }}</button>
+          <button type="button" class="ochs-hsel__crumb" @click="goToLevel(i)">
+            {{ node.label }}
+          </button>
         </template>
       </div>
 
@@ -151,7 +153,9 @@ function choose(opt: Option): void {
 
 async function back(): Promise<void> {
   path.value.pop()
-  await fetchLevel(path.value.length ? path.value[path.value.length - 1].value : (props.rootId ?? null))
+  await fetchLevel(
+    path.value.length ? path.value[path.value.length - 1].value : (props.rootId ?? null),
+  )
 }
 
 async function goToRoot(): Promise<void> {

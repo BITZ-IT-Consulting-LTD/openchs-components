@@ -5,7 +5,13 @@
   browser's own picker/keyboard support comes for free (no custom JS calendar needed).
 -->
 <template>
-  <BaseField :label="label" :required="required" :error="error" :for-id="fieldId" :error-id="errorId">
+  <BaseField
+    :label="label"
+    :required="required"
+    :error="error"
+    :for-id="fieldId"
+    :error-id="errorId"
+  >
     <input
       :id="fieldId"
       class="ochs-date__control"

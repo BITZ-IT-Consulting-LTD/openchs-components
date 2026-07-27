@@ -12,9 +12,9 @@
     <label v-if="label" class="ochs-select__label" :for="fieldId">{{ label }}</label>
 
     <button
+      :id="fieldId"
       type="button"
       class="ochs-select__control"
-      :id="fieldId"
       :disabled="disabled"
       :aria-expanded="open"
       aria-haspopup="listbox"
@@ -22,7 +22,10 @@
       @keydown.down.prevent="onOpen"
       @keydown.esc="open = false"
     >
-      <span class="ochs-select__value" :class="{ 'ochs-select__value--placeholder': !hasSelection }">
+      <span
+        class="ochs-select__value"
+        :class="{ 'ochs-select__value--placeholder': !hasSelection }"
+      >
         {{ displayText }}
       </span>
       <span
@@ -48,7 +51,9 @@
           :aria-selected="isSelected(opt.value)"
           @click="select(opt)"
         >
-          <span v-if="multiple" class="ochs-select__check">{{ isSelected(opt.value) ? '☑' : '☐' }}</span>
+          <span v-if="multiple" class="ochs-select__check">{{
+            isSelected(opt.value) ? '☑' : '☐'
+          }}</span>
           {{ opt.label }}
         </li>
         <li v-if="!options.length" class="ochs-select__empty">{{ emptyText }}</li>

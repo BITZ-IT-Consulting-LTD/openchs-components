@@ -9,7 +9,9 @@ describe('DateField (thin forward over BaseDate)', () => {
   })
 
   it('forwards format, label and modelValue', () => {
-    const w = mount(DateField, { props: { format: 'month', label: 'Month', modelValue: '2026-07' } })
+    const w = mount(DateField, {
+      props: { format: 'month', label: 'Month', modelValue: '2026-07' },
+    })
     expect(w.find('input').attributes('type')).toBe('month')
     expect(w.find('label').text()).toBe('Month')
     expect((w.find('input').element as HTMLInputElement).value).toBe('2026-07')

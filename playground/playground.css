@@ -1,0 +1,19 @@
+/* Page chrome for the playground only — deliberately NOT part of the library. The library ships
+   tokens.css and component-scoped styles; global page styling is the application's business. */
+
+body {
+  margin: 0;
+  background: #eef0f3;
+  color: #1f2530;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, monospace;
+}

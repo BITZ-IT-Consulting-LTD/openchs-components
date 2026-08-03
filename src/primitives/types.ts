@@ -17,3 +17,9 @@ export type OptionsDirection = 'vertical' | 'horizontal'
  *  `_k` format tokens (`dmy`/`my`/`dmyh`/…). Mapping those onto this is the form-engine's
  *  Phase-3 job (decision #14) — this primitive shouldn't pre-bake that coupling. */
 export type DateFormat = 'date' | 'month' | 'datetime'
+
+/** A single column definition for BaseTable: the field key to read from a row + the display label. */
+export interface TableColumn {
+  key: string
+  label: string
+}

@@ -72,6 +72,27 @@ function subcategoriesPayload(parentId: string): ApiPayload {
   }
 }
 
+// A small list of mock cases for the DataTable playground story.
+const MOCK_CASES = [
+  ['CHS-2024-001', 'Amina Otieno', 'Physical abuse', 'Open', '2024-03-01'],
+  ['CHS-2024-002', 'Brian Kamau', 'Neglect', 'Escalated', '2024-03-04'],
+  ['CHS-2024-003', 'Cynthia Wanjiru', 'Child labour', 'Closed', '2024-03-07'],
+  ['CHS-2024-004', 'David Ochieng', 'Emotional abuse', 'Open', '2024-03-10'],
+]
+
+function casesPayload(): ApiPayload {
+  return {
+    cases: MOCK_CASES,
+    cases_k: {
+      ref: ['0', 'ref', '', 'Reference', ''],
+      name: ['1', 'name', '', 'Client Name', ''],
+      category: ['2', 'category', '', 'Category', ''],
+      status: ['3', 'status', '', 'Status', '::case_status:'],
+      date: ['4', 'date', '', 'Date Reported', ':d:dmy:'],
+    },
+  }
+}
+
 /** Install the mock as the library's transport. Call once, before mounting. */
 export function installMockApi(): void {
   setClient(async (url, params) => {
@@ -80,6 +101,10 @@ export function installMockApi(): void {
 
     if (url.includes('subcategories')) {
       return subcategoriesPayload(String(params.id ?? ''))
+    }
+
+    if (url.includes('cases')) {
+      return casesPayload()
     }
 
     throw new Error(`[mockApi] no handler for ${url} — add one in playground/mockApi.ts`)

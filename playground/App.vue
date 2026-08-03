@@ -130,6 +130,27 @@
       />
     </Story>
 
+    <h2>Data table</h2>
+    <p class="section-note">
+      Give it a <code>url</code> and a <code>resource</code> name; columns are derived from the
+      <code>_k</code> labels automatically — no per-screen column config needed.
+    </p>
+
+    <Story title="DataTable — all columns (default)" note="Column headers come directly from _k labels.">
+      <DataTable url="/api/?u=cases" resource="cases" />
+    </Story>
+
+    <Story
+      title="DataTable — column subset"
+      note="Pass :columns to pick and reorder without hand-writing labels."
+    >
+      <DataTable
+        url="/api/?u=cases"
+        resource="cases"
+        :columns="[{ key: 'ref', label: 'Ref' }, { key: 'name', label: 'Client' }, { key: 'status', label: 'Status' }]"
+      />
+    </Story>
+
     <h2>The whole record</h2>
     <p class="section-note">
       What an application layer would submit. Every value above landed here through
@@ -151,6 +172,7 @@ import {
   TextField,
   Textarea,
   NumberField,
+  DataTable,
   provideOpenchsConfig,
 } from '../src'
 import Story from './Story.vue'

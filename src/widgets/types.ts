@@ -1,7 +1,7 @@
 // Widget prop contracts (L3). Per decision #14, a widget's typed props ARE its parameter
 // contract — the dynamic-form-engine (Phase 3) maps a schema's field onto exactly these.
 
-import type { SelectOption, SelectModel, OptionsDirection, DateFormat } from '../primitives/types'
+import type { SelectOption, SelectModel, OptionsDirection, DateFormat, TableColumn } from '../primitives/types'
 
 export interface DropdownProps {
   modelValue?: SelectModel
@@ -116,4 +116,14 @@ export interface NumberFieldProps {
   min?: number
   max?: number
   step?: number
+}
+
+export interface DataTableProps {
+  /** The API endpoint to load from (full url including any query parameters). */
+  url: string
+  /** The OpenCHS resource name (e.g. "cases", "users") — keys into the `_k` schema. */
+  resource: string
+  /** Optional explicit columns. Defaults to all fields from the decoded `_k` schema. */
+  columns?: TableColumn[]
+  emptyText?: string
 }

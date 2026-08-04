@@ -1,8 +1,8 @@
-// @openchs/components — public entry (Phase 1: primitives + data + widgets).
+// @bitz-it-consulting-ltd/components — public entry (Phase 1: primitives + data + widgets).
 //
 // The form-engine (Phase 3) and telephony (Phase 4) layers ship as separate subpath entries when
 // they exist; they are intentionally NOT re-exported here. Import design tokens once at the app
-// root:  import '@openchs/components/styles'
+// root:  import '@bitz-it-consulting-ltd/components/styles'
 
 // L1 — presentational primitives
 export { BaseSelect, BaseField, BaseInput, BaseDate, BaseOptions, BaseTable } from './primitives'

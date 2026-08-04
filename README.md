@@ -1,4 +1,4 @@
-# @openchs/components
+# @bitz-it-consulting-ltd/components
 
 A generic, parameter-driven **Vue 3 component library** for OpenCHS. Data components take a **`url`**
 and fetch + decode the OpenCHS `_k` response envelope **internally**, so the application layer writes
@@ -33,12 +33,31 @@ src/
 
 Dependencies flow downward only (L4→L3→L2→L1); `telephony` is imported by the app, never by widgets.
 
+## Installing
+
+This package is **private** and published to **GitHub Packages**, not the public npm registry.
+Consumers need a GitHub [personal access token](https://github.com/settings/tokens) with the
+`read:packages` scope (classic PAT, or a fine-grained PAT with read access to packages in this org).
+
+Add to the consuming project's `.npmrc` (or `~/.npmrc` for a machine-wide login):
+
+```
+@bitz-it-consulting-ltd:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+```
+
+Then, with `GITHUB_PACKAGES_TOKEN` set in the environment:
+
+```bash
+npm install @bitz-it-consulting-ltd/components
+```
+
 ## Usage (sketch)
 
 ```ts
 // app root — configure once
-import { provideOpenchsConfig, setSession } from '@openchs/components'
-import '@openchs/components/styles'
+import { provideOpenchsConfig, setSession } from '@bitz-it-consulting-ltd/components'
+import '@bitz-it-consulting-ltd/components/styles'
 
 setSession(mySessionId)
 provideOpenchsConfig({ baseUrl: '/api', categoryRoots: { SEX_ROOT_ID: '123' } })
@@ -47,7 +66,7 @@ provideOpenchsConfig({ baseUrl: '/api', categoryRoots: { SEX_ROOT_ID: '123' } })
 ```vue
 <!-- app layer — no data JS, just the tag -->
 <script setup>
-import { Dropdown, HierarchicalSelect } from '@openchs/components'
+import { Dropdown, HierarchicalSelect } from '@bitz-it-consulting-ltd/components'
 </script>
 
 <template>
@@ -93,8 +112,8 @@ Vue 3 · Vite (library mode) · TypeScript · Vitest + @vue/test-utils.
 
 1. **Phase 1** — primitives + data layer + widget catalogue _(this foundation; ongoing)_.
 2. **Phase 2** — strangler integration: convert one resource (reporters/clients) and verify parity.
-3. **Phase 3** — the dynamic-form-engine (`@openchs/components/form-engine`).
-4. **Phase 4** — telephony/cti against the gateway feed (`@openchs/components/telephony`).
+3. **Phase 3** — the dynamic-form-engine (`@bitz-it-consulting-ltd/components/form-engine`).
+4. **Phase 4** — telephony/cti against the gateway feed (`@bitz-it-consulting-ltd/components/telephony`).
 
 See `CHS/FRONTEND_BLUEPRINT.md` for the full architecture and rationale.
 

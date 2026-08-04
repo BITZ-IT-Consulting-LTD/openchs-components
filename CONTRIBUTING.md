@@ -1,4 +1,4 @@
-# Contributing to `@openchs/components`
+# Contributing to `@bitz-it-consulting-ltd/components`
 
 Everything you need to make your first change without waiting for a meeting. If something here is
 wrong or missing, fixing it is a valid PR.

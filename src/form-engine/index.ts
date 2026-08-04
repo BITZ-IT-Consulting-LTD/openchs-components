@@ -5,5 +5,5 @@
 // them). Built once the Phase-1 widget contracts are stable. See CHS/FRONTEND_BLUEPRINT.md §8 and
 // CHS/DYNAMIC_FORM_ENGINE_DESIGN.md.
 //
-// Exposed as a separate subpath entry (`@openchs/components/form-engine`) when it contains code.
+// Exposed as a separate subpath entry (`@bitz-it-consulting-ltd/components/form-engine`) when it contains code.
 export {}

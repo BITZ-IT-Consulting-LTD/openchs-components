@@ -7,9 +7,11 @@ All notable changes to this project are documented here. Format follows
 ## [Unreleased]
 
 ### Added
+
 - `publishConfig` + `.github/workflows/publish.yml` — tag-triggered publish to GitHub Packages.
 
 ### Changed
+
 - Package renamed from `@openchs/components` to `@bitz-it-consulting-ltd/components` — GitHub
   Packages requires the npm scope to match the GitHub org, and no separate `openchs` org exists.
 

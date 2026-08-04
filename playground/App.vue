@@ -9,7 +9,7 @@
 -->
 <template>
   <main>
-    <h1>@openchs/components — playground</h1>
+    <h1>@bitz-it-consulting-ltd/components — playground</h1>
     <p class="lede">
       Phase-1 catalogue. Data-mode widgets are served by <code>playground/mockApi.ts</code>, a fake
       OpenCHS backend returning the real <code>_k</code> envelope — no server or session needed.

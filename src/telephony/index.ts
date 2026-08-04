@@ -5,5 +5,5 @@
 // new cti.js-equivalent. HARD RULE (decision #6): widgets NEVER import telephony; the app wires
 // feed -> widget. Browser SIP/WebRTC media is a separate module from this state feed.
 //
-// Exposed as a separate subpath entry (`@openchs/components/telephony`) when it contains code.
+// Exposed as a separate subpath entry (`@bitz-it-consulting-ltd/components/telephony`) when it contains code.
 export {}

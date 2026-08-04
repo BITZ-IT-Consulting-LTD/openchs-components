@@ -1,6 +1,6 @@
 {
-  "name": "@openchs/components",
-  "version": "0.0.0",
+  "name": "@bitz-it-consulting-ltd/components",
+  "version": "0.1.0",
   "description": "Generic, parameter-driven Vue 3 component library for OpenCHS. Data components take a `url` and decode the OpenCHS `_k` envelope internally, so the application layer writes zero data JS. Widget-first; the dynamic-form-engine and telephony layers are later phases.",
   "type": "module",
   "license": "MIT",
@@ -8,6 +8,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/BITZ-IT-Consulting-LTD/openchs-components.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "dist"

@@ -26,6 +26,12 @@ export interface DropdownProps {
 
 export interface HierarchicalSelectProps {
   modelValue?: string | number | null
+  /**
+   * Display label for the current `modelValue`. Supply this on edit forms where the parent has
+   * already decoded the record — the widget cannot resolve a saved id to a label without an
+   * additional network call. Falls back to showing the raw id if omitted.
+   */
+  modelLabel?: string
   /** Category/tree endpoint — the children of a parent id (categories, locations, org units…). */
   url: string
   /** Top of the tree to load. */

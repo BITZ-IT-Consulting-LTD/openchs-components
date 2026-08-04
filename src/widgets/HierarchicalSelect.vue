@@ -174,6 +174,22 @@ function clear(): void {
   emit('change', null, null, [])
 }
 
+// Sync `selected` from the modelValue prop so edit forms display a saved selection on mount
+// and update when the parent changes the value externally.
+// Guard: skip if selected already matches (avoids overwriting a label the user just chose
+// before the v-model round-trip completes).
+watch(
+  () => props.modelValue,
+  (val) => {
+    if (val === null || val === undefined) {
+      selected.value = null
+    } else if (selected.value?.value !== val) {
+      selected.value = { value: val, label: props.modelLabel ?? String(val) }
+    }
+  },
+  { immediate: true },
+)
+
 watch(
   () => [props.url, props.rootId],
   async () => {

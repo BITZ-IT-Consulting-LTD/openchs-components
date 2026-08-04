@@ -8,6 +8,7 @@ export { default as DateRange } from './DateRange.vue'
 export { default as TextField } from './TextField.vue'
 export { default as Textarea } from './Textarea.vue'
 export { default as NumberField } from './NumberField.vue'
+export { default as DataTable } from './DataTable.vue'
 export type {
   DropdownProps,
   HierarchicalSelectProps,
@@ -18,4 +19,5 @@ export type {
   TextFieldProps,
   TextareaProps,
   NumberFieldProps,
+  DataTableProps,
 } from './types'

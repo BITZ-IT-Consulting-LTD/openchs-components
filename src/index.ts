@@ -5,8 +5,14 @@
 // root:  import '@openchs/components/styles'
 
 // L1 — presentational primitives
-export { BaseSelect, BaseField, BaseInput, BaseDate, BaseOptions } from './primitives'
-export type { SelectOption, SelectModel, OptionsDirection, DateFormat } from './primitives/types'
+export { BaseSelect, BaseField, BaseInput, BaseDate, BaseOptions, BaseTable } from './primitives'
+export type {
+  SelectOption,
+  SelectModel,
+  OptionsDirection,
+  DateFormat,
+  TableColumn,
+} from './primitives/types'
 
 // L2 — the data layer (the one `_k` envelope adapter + config + transport)
 export {
@@ -44,6 +50,7 @@ export {
   TextField,
   Textarea,
   NumberField,
+  DataTable,
 } from './widgets'
 export type {
   DropdownProps,
@@ -55,4 +62,5 @@ export type {
   TextFieldProps,
   TextareaProps,
   NumberFieldProps,
+  DataTableProps,
 } from './widgets'

@@ -7,13 +7,12 @@
 
     <DataTable url="/api/?u=cases" resource="cases" />
 
-  Pass `columns` to pick or reorder a subset (labels still come from `_k`, no hand-writing):
+  Pass `columns` to pick or reorder a subset — labels are resolved from `_k` automatically so you
+  never hand-write them. Use an object only when you explicitly want a different label:
 
-    <DataTable
-      url="/api/?u=cases"
-      resource="cases"
-      :columns="[{ key: 'ref', label: 'Ref' }, { key: 'status', label: 'Status' }]"
-    />
+    <DataTable url="/api/?u=cases" resource="cases" :columns="['ref', 'status']" />
+    <DataTable url="/api/?u=cases" resource="cases"
+      :columns="['ref', { key: 'status', label: 'State' }]" />
 -->
 <template>
   <div class="ochs-datatable">
@@ -38,9 +37,21 @@ const props = defineProps<DataTableProps>()
 const { records, fields, loading, error } = useResource(props.resource, () => props.url)
 
 // Explicit columns prop = pick/reorder a subset. Fallback = all _k fields in schema order.
-const resolvedColumns = computed(
-  () => props.columns ?? fields.value.map((f) => ({ key: f.key, label: f.label })),
-)
+// A bare string key resolves its label from _k (single source of truth).
+// A TableColumn object passes straight through (explicit label override).
+const resolvedColumns = computed(() => {
+  const cols = props.columns ?? fields.value.map((f) => ({ key: f.key, label: f.label }))
+  return cols.map((c) => {
+    if (typeof c === 'string') {
+      const field = fields.value.find((f) => f.key === c)
+      // Only warn after the schema has loaded — avoids a noisy false-positive on initial render.
+      if (!field && fields.value.length > 0)
+        console.warn(`[DataTable] unknown column key "${c}" — not in _k schema`)
+      return { key: c, label: field?.label ?? c }
+    }
+    return c
+  })
+})
 </script>
 
 <style scoped>

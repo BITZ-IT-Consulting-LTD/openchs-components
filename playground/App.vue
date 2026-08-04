@@ -145,16 +145,12 @@
 
     <Story
       title="DataTable — column subset"
-      note="Pass :columns to pick and reorder without hand-writing labels."
+      note="Bare string keys: labels come from _k automatically. Use an object only to override."
     >
       <DataTable
         url="/api/?u=cases"
         resource="cases"
-        :columns="[
-          { key: 'ref', label: 'Ref' },
-          { key: 'name', label: 'Client' },
-          { key: 'status', label: 'Status' },
-        ]"
+        :columns="['ref', 'name', { key: 'status', label: 'State' }]"
       />
     </Story>
 

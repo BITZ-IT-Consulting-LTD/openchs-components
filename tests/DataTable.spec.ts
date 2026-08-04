@@ -42,22 +42,36 @@ describe('DataTable', () => {
     ])
   })
 
-  it('honours a columns override — shows only the specified subset in that order', async () => {
+  it('bare string keys resolve labels from _k — no hand-writing required', async () => {
     setClient(async () => casesPayload([['CHS-001', 'Alice', 'Open']]))
     const w = mount(DataTable, {
       props: {
         url: '/api/?u=cases',
         resource: 'cases',
-        columns: [
-          { key: 'status', label: 'Status' },
-          { key: 'ref', label: 'Ref' },
-        ],
+        columns: ['status', 'ref'],
       },
     })
     await flushPromises()
 
     const headers = w.findAll('.ochs-tbl__th').map((th) => th.text())
-    expect(headers).toEqual(['Status', 'Ref'])
+    // Labels come from _k, not from the columns prop — _k is the single source of truth.
+    expect(headers).toEqual(['Status', 'Reference'])
+    expect(headers).not.toContain('Client Name')
+  })
+
+  it('object form overrides label; mix of strings and objects works', async () => {
+    setClient(async () => casesPayload([['CHS-001', 'Alice', 'Open']]))
+    const w = mount(DataTable, {
+      props: {
+        url: '/api/?u=cases',
+        resource: 'cases',
+        columns: ['ref', { key: 'status', label: 'State' }],
+      },
+    })
+    await flushPromises()
+
+    const headers = w.findAll('.ochs-tbl__th').map((th) => th.text())
+    expect(headers).toEqual(['Reference', 'State'])
     expect(headers).not.toContain('Client Name')
   })
 

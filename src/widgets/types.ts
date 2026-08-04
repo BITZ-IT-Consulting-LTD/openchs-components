@@ -129,7 +129,17 @@ export interface DataTableProps {
   url: string
   /** The OpenCHS resource name (e.g. "cases", "users") — keys into the `_k` schema. */
   resource: string
-  /** Optional explicit columns. Defaults to all fields from the decoded `_k` schema. */
-  columns?: TableColumn[]
+  /**
+   * Optional column selection. Defaults to all fields from the decoded `_k` schema.
+   *
+   * - A bare string key resolves its label automatically from `_k` (single source of truth).
+   * - A `TableColumn` object overrides both key and label (use only when you need a different label).
+   *
+   * ```
+   * :columns="['ref', 'status']"                              // labels from _k
+   * :columns="['ref', { key: 'status', label: 'State' }]"    // one explicit override
+   * ```
+   */
+  columns?: (string | TableColumn)[]
   emptyText?: string
 }

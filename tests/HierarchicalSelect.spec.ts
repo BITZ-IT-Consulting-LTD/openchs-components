@@ -254,4 +254,49 @@ describe('HierarchicalSelect', () => {
 
     expect(w.find('.ochs-hsel__menu').exists()).toBe(false)
   })
+
+  // --- modelValue sync (issue #47) -----------------------------------------
+
+  describe('modelValue sync', () => {
+    it('shows modelLabel on mount — not the placeholder', () => {
+      setClient(async () => payloadFor([]))
+      const w = mount(HierarchicalSelect, {
+        props: { url: URL, modelValue: '111', modelLabel: 'Physical abuse' },
+      })
+
+      expect(w.find('.ochs-hsel__value').text()).toBe('Physical abuse')
+      expect(w.find('.ochs-hsel__value--placeholder').exists()).toBe(false)
+    })
+
+    it('falls back to the raw id when modelLabel is omitted', () => {
+      setClient(async () => payloadFor([]))
+      const w = mount(HierarchicalSelect, { props: { url: URL, modelValue: '111' } })
+
+      expect(w.find('.ochs-hsel__value').text()).toBe('111')
+      expect(w.find('.ochs-hsel__value--placeholder').exists()).toBe(false)
+    })
+
+    it('updates the displayed label when modelValue changes externally', async () => {
+      setClient(async () => payloadFor([]))
+      const w = mount(HierarchicalSelect, {
+        props: { url: URL, modelValue: '111', modelLabel: 'Physical abuse' },
+      })
+
+      await w.setProps({ modelValue: '222', modelLabel: 'Neglect' })
+
+      expect(w.find('.ochs-hsel__value').text()).toBe('Neglect')
+    })
+
+    it('returns to placeholder when modelValue is cleared to null externally', async () => {
+      setClient(async () => payloadFor([]))
+      const w = mount(HierarchicalSelect, {
+        props: { url: URL, modelValue: '111', modelLabel: 'Physical abuse' },
+      })
+
+      await w.setProps({ modelValue: null })
+
+      expect(w.find('.ochs-hsel__value--placeholder').exists()).toBe(true)
+      expect(w.find('.ochs-hsel__value').text()).toBe('Select…')
+    })
+  })
 })

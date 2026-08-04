@@ -1,7 +1,13 @@
 // Widget prop contracts (L3). Per decision #14, a widget's typed props ARE its parameter
 // contract — the dynamic-form-engine (Phase 3) maps a schema's field onto exactly these.
 
-import type { SelectOption, SelectModel, OptionsDirection, DateFormat, TableColumn } from '../primitives/types'
+import type {
+  SelectOption,
+  SelectModel,
+  OptionsDirection,
+  DateFormat,
+  TableColumn,
+} from '../primitives/types'
 
 export interface DropdownProps {
   modelValue?: SelectModel

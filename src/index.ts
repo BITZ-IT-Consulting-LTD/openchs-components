@@ -6,7 +6,13 @@
 
 // L1 — presentational primitives
 export { BaseSelect, BaseField, BaseInput, BaseDate, BaseOptions, BaseTable } from './primitives'
-export type { SelectOption, SelectModel, OptionsDirection, DateFormat, TableColumn } from './primitives/types'
+export type {
+  SelectOption,
+  SelectModel,
+  OptionsDirection,
+  DateFormat,
+  TableColumn,
+} from './primitives/types'
 
 // L2 — the data layer (the one `_k` envelope adapter + config + transport)
 export {

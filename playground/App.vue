@@ -136,7 +136,10 @@
       <code>_k</code> labels automatically — no per-screen column config needed.
     </p>
 
-    <Story title="DataTable — all columns (default)" note="Column headers come directly from _k labels.">
+    <Story
+      title="DataTable — all columns (default)"
+      note="Column headers come directly from _k labels."
+    >
       <DataTable url="/api/?u=cases" resource="cases" />
     </Story>
 
@@ -147,7 +150,11 @@
       <DataTable
         url="/api/?u=cases"
         resource="cases"
-        :columns="[{ key: 'ref', label: 'Ref' }, { key: 'name', label: 'Client' }, { key: 'status', label: 'Status' }]"
+        :columns="[
+          { key: 'ref', label: 'Ref' },
+          { key: 'name', label: 'Client' },
+          { key: 'status', label: 'Status' },
+        ]"
       />
     </Story>
 

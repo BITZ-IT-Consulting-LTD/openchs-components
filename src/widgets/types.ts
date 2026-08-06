@@ -142,4 +142,6 @@ export interface DataTableProps {
    */
   columns?: (string | TableColumn)[]
   emptyText?: string
+  /** When true, rows are clickable — they emit row-click and are keyboard reachable. */
+  clickable?: boolean
 }

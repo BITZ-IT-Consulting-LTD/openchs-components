@@ -6,6 +6,12 @@
   derives columns from the decoded `_k` schema — that is the two-tier pattern.
 
   Styling references only --ochs-* design tokens (tokens.css); no framework baked in.
+
+  Row interaction (optional):
+  - Set `clickable` to make rows emit `row-click` with the row + its index.
+  - Provide the `actions` slot to render per-row controls (Edit, View, …).
+    The slot receives `{ row, index }` as its scope.
+    Clicks inside the actions cell are stopped so they do NOT also fire `row-click`.
 -->
 <template>
   <div class="ochs-tbl">
@@ -13,15 +19,33 @@
     <table v-else class="ochs-tbl__table">
       <thead>
         <tr>
-          <th v-for="col in columns" :key="col.key" class="ochs-tbl__th">{{ col.label }}</th>
+          <th v-for="col in columns" :key="col.key" class="ochs-tbl__th" scope="col">
+            {{ col.label }}
+          </th>
+          <th v-if="$slots.actions" class="ochs-tbl__th ochs-tbl__th--actions" scope="col" />
         </tr>
       </thead>
       <tbody>
         <tr v-if="!rows.length">
-          <td :colspan="columns.length || 1" class="ochs-tbl__empty">{{ emptyText }}</td>
+          <td :colspan="(columns.length || 1) + ($slots.actions ? 1 : 0)" class="ochs-tbl__empty">
+            {{ emptyText }}
+          </td>
         </tr>
-        <tr v-for="(row, i) in rows" :key="i" class="ochs-tbl__row">
+        <tr
+          v-for="(row, i) in rows"
+          :key="i"
+          class="ochs-tbl__row"
+          :class="{ 'ochs-tbl__row--clickable': clickable }"
+          :tabindex="clickable ? 0 : undefined"
+          @click="clickable && emit('row-click', row, i)"
+          @keydown.enter.prevent="clickable && emit('row-click', row, i)"
+          @keydown.space.prevent="clickable && emit('row-click', row, i)"
+        >
           <td v-for="col in columns" :key="col.key" class="ochs-tbl__td">{{ row[col.key] }}</td>
+          <!-- Actions cell: @click.stop prevents action clicks from bubbling to row-click -->
+          <td v-if="$slots.actions" class="ochs-tbl__actions" @click.stop>
+            <slot name="actions" :row="row" :index="i" />
+          </td>
         </tr>
       </tbody>
     </table>
@@ -37,14 +61,22 @@ withDefaults(
     columns?: TableColumn[]
     loading?: boolean
     emptyText?: string
+    /** When true, rows are clickable — they emit row-click and are keyboard reachable. */
+    clickable?: boolean
   }>(),
   {
     rows: () => [],
     columns: () => [],
     loading: false,
     emptyText: 'No data',
+    clickable: false,
   },
 )
+
+const emit = defineEmits<{
+  /** Fired when a row is clicked or activated via keyboard. */
+  'row-click': [row: Record<string, string>, index: number]
+}>()
 </script>
 
 <style scoped>

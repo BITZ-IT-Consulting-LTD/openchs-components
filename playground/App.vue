@@ -154,6 +154,25 @@
       />
     </Story>
 
+    <Story
+      title="DataTable — clickable rows + actions slot"
+      note="clickable=true makes rows emit row-click. The actions slot adds per-row controls; its clicks don't bubble to row-click."
+      :value="clickedRow"
+    >
+      <DataTable
+        url="/api/?u=cases"
+        resource="cases"
+        clickable
+        @row-click="(row) => (clickedRow = row)"
+      >
+        <template #actions="{ row }">
+          <button class="pg-btn" @click.stop="clickedRow = { ...row, _action: 'edit' }">
+            Edit
+          </button>
+        </template>
+      </DataTable>
+    </Story>
+
     <h2>The whole record</h2>
     <p class="section-note">
       What an application layer would submit. Every value above landed here through
@@ -164,7 +183,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import {
   Dropdown,
   HierarchicalSelect,
@@ -206,6 +225,8 @@ const SERVICES = [
   { value: 'legal', label: 'Legal aid' },
   { value: 'shelter', label: 'Shelter' },
 ]
+
+const clickedRow = ref<Record<string, string> | null>(null)
 
 const rec = reactive({
   name: '',
@@ -263,5 +284,13 @@ code {
   border-radius: 6px;
   font-size: 0.8rem;
   overflow-x: auto;
+}
+.pg-btn {
+  padding: 0.2em 0.6em;
+  font-size: 0.8rem;
+  border: 1px solid var(--ochs-color-border, #d7dbe0);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
 }
 </style>

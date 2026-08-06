@@ -96,4 +96,22 @@ describe('DataTable', () => {
     expect(w.find('.ochs-datatable__error').exists()).toBe(true)
     expect(w.find('.ochs-tbl__row').exists()).toBe(false)
   })
+
+  it('emits row-click with the decoded record when clickable', async () => {
+    setClient(async () =>
+      casesPayload([
+        ['CHS-001', 'Alice', 'Open'],
+        ['CHS-002', 'Bob', 'Closed'],
+      ]),
+    )
+    const w = mount(DataTable, {
+      props: { url: '/api/?u=cases', resource: 'cases', clickable: true },
+    })
+    await flushPromises()
+
+    await w.findAll('.ochs-tbl__row')[1].trigger('click')
+
+    expect(w.emitted('row-click')).toHaveLength(1)
+    expect(w.emitted('row-click')![0]).toEqual([{ ref: 'CHS-002', name: 'Bob', status: 'Closed' }, 1])
+  })
 })

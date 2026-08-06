@@ -22,7 +22,13 @@
       :columns="resolvedColumns"
       :loading="loading"
       :empty-text="emptyText"
-    />
+      :clickable="clickable"
+      @row-click="(row, i) => emit('row-click', row, i)"
+    >
+      <template v-if="$slots.actions" #actions="slotProps">
+        <slot name="actions" v-bind="slotProps" />
+      </template>
+    </BaseTable>
   </div>
 </template>
 
@@ -33,6 +39,11 @@ import { useResource } from '../data/useResource'
 import type { DataTableProps } from './types'
 
 const props = defineProps<DataTableProps>()
+
+const emit = defineEmits<{
+  /** Fired when a row is clicked or activated via keyboard (requires clickable=true). */
+  'row-click': [row: Record<string, string>, index: number]
+}>()
 
 const { records, fields, loading, error } = useResource(props.resource, () => props.url)
 

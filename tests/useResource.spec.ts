@@ -17,6 +17,17 @@ function casesPayload(names: string[]): ApiPayload {
   }
 }
 
+function usersPayload(): ApiPayload {
+  return {
+    users: [['u1', 'admin', 'Admin']],
+    users_k: {
+      id: ['0', 'id', '', 'ID', ''],
+      username: ['1', 'username', '', 'Username', ''],
+      role: ['2', 'role', '', 'Role', '::role:'],
+    },
+  }
+}
+
 // useResource relies on watchEffect, which needs a reactive scope. Run it in an effectScope so the
 // effect registers (and re-runs on dependency change) without mounting a component.
 function runInScope(fn: () => ReturnType<typeof useResource>) {
@@ -33,7 +44,7 @@ describe('useResource — empty-url guard + reactivity', () => {
     const client = vi.fn(async () => casesPayload(['A']))
     setClient(client)
 
-    const { result, stop } = runInScope(() => useResource('cases', () => ''))
+    const { result, stop } = runInScope(() => useResource(() => 'cases', () => ''))
     await flushPromises()
 
     expect(client).not.toHaveBeenCalled()
@@ -48,7 +59,7 @@ describe('useResource — empty-url guard + reactivity', () => {
     const client = vi.fn(async () => casesPayload(['Alice', 'Bob']))
     setClient(client)
 
-    const { result, stop } = runInScope(() => useResource('cases', () => '/api/?u=cases'))
+    const { result, stop } = runInScope(() => useResource(() => 'cases', () => '/api/?u=cases'))
     await flushPromises()
 
     expect(client).toHaveBeenCalledTimes(1)
@@ -65,7 +76,7 @@ describe('useResource — empty-url guard + reactivity', () => {
     setClient(client)
     const url = ref('')
 
-    const { result, stop } = runInScope(() => useResource('cases', () => url.value))
+    const { result, stop } = runInScope(() => useResource(() => 'cases', () => url.value))
     await flushPromises()
     expect(client).not.toHaveBeenCalled()
     expect(result.records.value).toEqual([])
@@ -79,12 +90,34 @@ describe('useResource — empty-url guard + reactivity', () => {
     stop()
   })
 
+  it('re-decodes against the new resource when resource changes (fixes silent empty table)', async () => {
+    const resource = ref('cases')
+    setClient(async () => (resource.value === 'cases' ? casesPayload(['Alice']) : usersPayload()))
+
+    const { result, stop } = runInScope(() => useResource(() => resource.value, () => '/api/'))
+    await flushPromises()
+
+    // Initial: cases schema
+    expect(result.fields.value.map((f) => f.key)).toEqual(['id', 'name'])
+    expect(result.records.value).toEqual([{ id: '1', name: 'Alice' }])
+
+    // Switch resource to users
+    resource.value = 'users'
+    await nextTick()
+    await flushPromises()
+
+    // Must re-decode against users_k — not silently return empty
+    expect(result.fields.value.map((f) => f.key)).toEqual(['id', 'username', 'role'])
+    expect(result.records.value).toEqual([{ id: 'u1', username: 'admin', role: 'Admin' }])
+    stop()
+  })
+
   it('clears records back to empty when the url goes non-empty -> empty', async () => {
     const client = vi.fn(async () => casesPayload(['X']))
     setClient(client)
     const url = ref('/api/?u=cases')
 
-    const { result, stop } = runInScope(() => useResource('cases', () => url.value))
+    const { result, stop } = runInScope(() => useResource(() => 'cases', () => url.value))
     await flushPromises()
     expect(result.records.value).toEqual([{ id: '1', name: 'X' }])
 

@@ -34,7 +34,7 @@ import type { DataTableProps } from './types'
 
 const props = defineProps<DataTableProps>()
 
-const { records, fields, loading, error } = useResource(props.resource, () => props.url)
+const { records, fields, loading, error } = useResource(() => props.resource, () => props.url)
 
 // Explicit columns prop = pick/reorder a subset. Fallback = all _k fields in schema order.
 // A bare string key resolves its label from _k (single source of truth).

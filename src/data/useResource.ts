@@ -15,7 +15,7 @@ export interface UseResource {
 }
 
 export function useResource(
-  resource: string,
+  resource: () => string,
   url: () => string,
   params?: () => Record<string, string | number>,
 ): UseResource {
@@ -28,8 +28,10 @@ export function useResource(
   let seq = 0
 
   async function reload(): Promise<void> {
-    // Read the reactive getters synchronously so watchEffect tracks them (and re-runs once the
-    // url becomes non-empty). Must happen before any await and before the empty-url guard.
+    // Read ALL reactive getters synchronously so watchEffect tracks them (and re-runs when any
+    // changes). resource() must be read here — not captured at construction — so a prop change
+    // to the resource name triggers a re-decode against the correct _k key.
+    const res = resource()
     const target = url()
     const query = params ? params() : {}
     const ticket = ++seq
@@ -50,7 +52,7 @@ export function useResource(
     try {
       const payload = await apiGet(target, query)
       if (ticket !== seq) return // superseded
-      const decoded = decode(resource, payload)
+      const decoded = decode(res, payload)
       records.value = decoded.records
       fields.value = decoded.fields
     } catch (e) {

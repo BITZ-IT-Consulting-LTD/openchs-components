@@ -39,15 +39,29 @@ describe('BaseTable', () => {
     expect(w.find('.ochs-tbl__empty').text()).toBe('Nothing yet')
   })
 
-  it('shows the loading overlay and hides the table', () => {
+  it('shows a loading cell inside the table — header stays visible, body swapped', () => {
     const w = mount(BaseTable, { props: { columns: COLUMNS, rows: [], loading: true } })
+    // Table stays in the DOM so the header does not jump
+    expect(w.find('.ochs-tbl__table').exists()).toBe(true)
+    expect(w.findAll('.ochs-tbl__th').map((th) => th.text())).toEqual(['Reference', 'Client Name'])
+    // Loading indicator is inside the tbody, not a sibling overlay
     expect(w.find('.ochs-tbl__loading').exists()).toBe(true)
-    expect(w.find('.ochs-tbl__table').exists()).toBe(false)
+    // No data rows or empty cell while loading
+    expect(w.find('.ochs-tbl__row').exists()).toBe(false)
+    expect(w.find('.ochs-tbl__empty').exists()).toBe(false)
   })
 
-  it('renders an empty table (no rows, no empty cell) when loading turns false', () => {
+  it('hides loading and shows empty cell once loading turns false with no rows', () => {
     const w = mount(BaseTable, { props: { columns: COLUMNS, rows: [], loading: false } })
     expect(w.find('.ochs-tbl__loading').exists()).toBe(false)
     expect(w.find('.ochs-tbl__table').exists()).toBe(true)
+    expect(w.find('.ochs-tbl__empty').exists()).toBe(true)
+  })
+
+  it('th elements carry scope="col" for screen-reader correctness', () => {
+    const w = mount(BaseTable, { props: { columns: COLUMNS, rows: ROWS } })
+    w.findAll('.ochs-tbl__th').forEach((th) => {
+      expect(th.attributes('scope')).toBe('col')
+    })
   })
 })

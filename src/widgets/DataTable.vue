@@ -18,6 +18,7 @@
   <div class="ochs-datatable">
     <p v-if="error" class="ochs-datatable__error">Failed to load data.</p>
     <BaseTable
+      v-else
       :rows="records"
       :columns="resolvedColumns"
       :loading="loading"

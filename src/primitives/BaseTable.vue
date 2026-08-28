@@ -9,20 +9,38 @@
 -->
 <template>
   <div class="ochs-tbl">
-    <div v-if="loading" class="ochs-tbl__loading">Loading…</div>
-    <table v-else class="ochs-tbl__table">
+    <!--
+      The table is always in the DOM so the header stays pinned while data loads.
+      Loading replaces only the tbody — no layout jump, no flash of missing header.
+    -->
+    <table class="ochs-tbl__table">
       <thead>
         <tr>
-          <th v-for="col in columns" :key="col.key" class="ochs-tbl__th">{{ col.label }}</th>
+          <th v-for="col in columns" :key="col.key" scope="col" class="ochs-tbl__th">
+            {{ col.label }}
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-if="!rows.length">
-          <td :colspan="columns.length || 1" class="ochs-tbl__empty">{{ emptyText }}</td>
+        <tr v-if="loading">
+          <td :colspan="columns.length || 1" class="ochs-tbl__loading">Loading…</td>
         </tr>
-        <tr v-for="(row, i) in rows" :key="i" class="ochs-tbl__row">
-          <td v-for="col in columns" :key="col.key" class="ochs-tbl__td">{{ row[col.key] }}</td>
-        </tr>
+        <template v-else>
+          <tr v-if="!rows.length">
+            <td :colspan="columns.length || 1" class="ochs-tbl__empty">{{ emptyText }}</td>
+          </tr>
+          <!--
+            Row key is content-based (record values joined) so sorting or filtering later
+            does not misalign Vue's virtual-DOM patch against the wrong row.
+          -->
+          <tr
+            v-for="(row, i) in rows"
+            :key="rowKey(row, i)"
+            class="ochs-tbl__row"
+          >
+            <td v-for="col in columns" :key="col.key" class="ochs-tbl__td">{{ row[col.key] }}</td>
+          </tr>
+        </template>
       </tbody>
     </table>
   </div>
@@ -45,6 +63,13 @@ withDefaults(
     emptyText: 'No data',
   },
 )
+
+// Content-based row key so Vue patches the correct row after sort/filter.
+// Falls back to index only when the record is empty (should never happen in practice).
+function rowKey(row: Record<string, string>, i: number): string {
+  const values = Object.values(row)
+  return values.length ? values.join('\x00') : String(i)
+}
 </script>
 
 <style scoped>
@@ -57,6 +82,8 @@ withDefaults(
   text-align: center;
   color: var(--ochs-color-muted);
   font-style: italic;
+  /* td context: inherit table border-collapse */
+  border-bottom: 1px solid var(--ochs-color-border-soft);
 }
 .ochs-tbl__table {
   width: 100%;
